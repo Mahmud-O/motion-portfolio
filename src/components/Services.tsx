@@ -10,7 +10,6 @@ import {
 import { FaGaugeHigh, FaMobileScreen } from 'react-icons/fa6'
 import type { IconType } from 'react-icons'
 import { services, type Service } from '../data'
-import { prefersReducedMotion } from '../lib/motion'
 import SectionHeading from './SectionHeading'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -45,7 +44,6 @@ export default function Services() {
   const cardsRef = useRef<(HTMLDivElement | null)[]>([])
   const bgRefs = useRef<(HTMLDivElement | null)[]>([])
   const textRefs = useRef<(HTMLDivElement | null)[]>([])
-  const [reduced] = useState(() => prefersReducedMotion())
 
   const displayServices: Array<Service & { isVirtual?: boolean }> = [
     ...services,
@@ -61,7 +59,6 @@ export default function Services() {
   ]
 
   const handleMobileScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion()) return
     if (window.innerWidth >= 769) return
     const container = e.target as HTMLDivElement
     const center = container.scrollLeft + container.offsetWidth / 2
@@ -112,7 +109,6 @@ export default function Services() {
   }
 
   useLayoutEffect(() => {
-    if (prefersReducedMotion()) return
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
 
@@ -199,34 +195,11 @@ export default function Services() {
           <SectionHeading
             scene="Scene 05 · Services"
             title="What I build for you."
-            sub={
-              reduced
-                ? 'From the first sketch to a live product — one developer, end to end.'
-                : 'From the first sketch to a live product — one developer, end to end. Swipe through the services.'
-            }
+            sub="From the first sketch to a live product — one developer, end to end. Swipe through the services."
           />
         </div>
       </div>
 
-      {/*
-        Reduced motion: no pin/scrub carousel. Without the GSAP arc positioning
-        the desktop cards (md:absolute) all stack exactly on top of each other,
-        so reduced-motion users get a plain static grid instead.
-      */}
-      {reduced ? (
-        <section
-          aria-label="Services"
-          className="relative w-full px-5 pt-4 pb-20 sm:px-8 sm:pb-28"
-        >
-          <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, i) => (
-              <div key={service.title} className="h-[460px] md:h-[530px]">
-                <ServiceCard service={service} index={i} />
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : (
       <section
         ref={sectionRef}
         aria-label="Services"
@@ -299,7 +272,6 @@ export default function Services() {
           ))}
         </div>
       </section>
-      )}
     </div>
   )
 }

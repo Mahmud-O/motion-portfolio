@@ -11,7 +11,6 @@ import Services from './components/Services'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { logo, scenes, socials } from './data'
-import { prefersReducedMotion } from './lib/motion'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -21,7 +20,7 @@ gsap.registerPlugin(ScrollTrigger)
  * No scroll trapping anywhere; every scene scrolls past with a normal swipe.
  */
 export default function App() {
-  const [introDone, setIntroDone] = useState(() => prefersReducedMotion())
+  const [introDone, setIntroDone] = useState(false)
   const [scene, setScene] = useState(scenes[0].label)
 
   // Track the current scene for the video-player progress bar.
@@ -49,7 +48,6 @@ export default function App() {
   // real network. (ScrollTrigger also refreshes on window load by itself;
   // this covers the fonts case too.)
   useEffect(() => {
-    if (prefersReducedMotion()) return
     const refresh = () => ScrollTrigger.refresh()
     window.addEventListener('load', refresh)
     document.fonts?.ready.then(refresh).catch(() => {})

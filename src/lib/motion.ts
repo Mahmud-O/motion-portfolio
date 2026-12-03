@@ -3,20 +3,17 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-}
+// NOTE: this site deliberately has NO prefers-reduced-motion gates.
+// The owner asked for movement on every device, like the old portfolio,
+// which animates regardless of the OS setting. The intro keeps its 4.5s
+// failsafe so it can never trap the visitor.
 
-/** Fade/slide a set of elements in as they enter the viewport. No-op under reduced motion. */
+/** Fade/slide a set of elements in as they enter the viewport. */
 export function revealOnScroll(
   scope: HTMLElement,
   selector: string,
   vars: gsap.TweenVars = {},
 ): () => void {
-  if (prefersReducedMotion()) return () => {}
   const ctx = gsap.context(() => {
     gsap.utils.toArray<HTMLElement>(selector).forEach((el) => {
       gsap.from(el, {
@@ -42,7 +39,6 @@ export function revealStagger(
   selector: string,
   vars: gsap.TweenVars = {},
 ): () => void {
-  if (prefersReducedMotion()) return () => {}
   const ctx = gsap.context(() => {
     ScrollTrigger.batch(selector, {
       start: 'top 90%',
@@ -69,8 +65,7 @@ export function scrubTween(
   trigger: string | HTMLElement,
   start = 'top bottom',
   end = 'bottom top',
-): gsap.core.Tween | null {
-  if (prefersReducedMotion()) return null
+): gsap.core.Tween {
   return gsap.to(target, {
     ...vars,
     ease: 'none',

@@ -92,15 +92,3 @@ body {
 .rec-dot {
   animation: blink 1.2s steps(1) infinite;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .marquee-track,
-  .marquee-slide-left,
-  .marquee-slide-right,
-  .rec-dot {
-    animation: none;
-  }
-}

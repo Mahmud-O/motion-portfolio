@@ -1,14 +1,12 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { prefersReducedMotion } from '../lib/motion'
 
 gsap.registerPlugin(ScrollTrigger)
 
 /**
  * Kinetic section heading: the scene label's rule draws itself, the title
- * words slide up one by one, the sub fades in. Under reduced motion the
- * heading renders plainly — gsap.from() leaves content visible by default.
+ * words slide up one by one, the sub fades in.
  */
 export default function SectionHeading({
   scene,
@@ -22,7 +20,6 @@ export default function SectionHeading({
   const rootRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (prefersReducedMotion()) return
     const ctx = gsap.context(() => {
       gsap.from('.heading-rule', {
         scaleX: 0,

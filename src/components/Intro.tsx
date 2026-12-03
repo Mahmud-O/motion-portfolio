@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { prefersReducedMotion } from '../lib/motion'
 
 const NAME = 'MAHMOUD OSAMA'
 
@@ -10,11 +9,6 @@ export default function Intro({ onDone }: { onDone: () => void }) {
   const [gone, setGone] = useState(false)
 
   useEffect(() => {
-    if (prefersReducedMotion()) {
-      onDone()
-      setGone(true)
-      return
-    }
     const root = rootRef.current
     if (!root) return
     // Safety net: never trap the visitor if animation fails.

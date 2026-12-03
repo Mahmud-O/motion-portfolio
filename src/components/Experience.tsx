@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { experience } from '../data'
-import { prefersReducedMotion, revealOnScroll } from '../lib/motion'
+import { revealOnScroll } from '../lib/motion'
 import SectionHeading from './SectionHeading'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -14,7 +14,6 @@ export default function Experience() {
 
   useEffect(() => {
     const cleanupReveal = revealOnScroll(rootRef.current!, '.reveal')
-    if (prefersReducedMotion()) return cleanupReveal
     const tween = gsap.fromTo(
       lineRef.current,
       { scaleY: 0 },

@@ -1,11 +1,9 @@
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { prefersReducedMotion } from '../lib/motion'
 
-gsap.registerPlugin(ScrollTrigger)
-
-/** Video-player chrome: thin scroll-progress bar + current scene + percent. */
+/**
+ * Video-player chrome: thin scroll-progress bar + current scene + percent.
+ * Plain scroll listener — tracks the real scroll position for everyone.
+ */
 export default function ProgressBar({ scene }: { scene: string }) {
   const barRef = useRef<HTMLDivElement>(null)
   const pctRef = useRef<HTMLSpanElement>(null)
@@ -14,29 +12,19 @@ export default function ProgressBar({ scene }: { scene: string }) {
     const bar = barRef.current
     const pct = pctRef.current
     if (!bar || !pct) return
-    if (prefersReducedMotion()) {
-      // No animation — but the bar should still show the real scroll position,
-      // not sit stuck at 100% (the old behaviour).
-      const update = () => {
-        const max = document.body.scrollHeight - window.innerHeight
-        const p = max > 0 ? window.scrollY / max : 0
-        bar.style.transform = `scaleX(${p})`
-        pct.textContent = `${Math.round(p * 100)}%`
-      }
-      update()
-      window.addEventListener('scroll', update, { passive: true })
-      return () => window.removeEventListener('scroll', update)
+    const update = () => {
+      const max = document.body.scrollHeight - window.innerHeight
+      const p = max > 0 ? window.scrollY / max : 0
+      bar.style.transform = `scaleX(${p})`
+      pct.textContent = `${Math.round(p * 100)}%`
     }
-    const st = ScrollTrigger.create({
-      trigger: document.body,
-      start: 0,
-      end: 'max',
-      onUpdate: (self) => {
-        bar.style.transform = `scaleX(${self.progress})`
-        pct.textContent = `${Math.round(self.progress * 100)}%`
-      },
-    })
-    return () => st.kill()
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [])
 
   return (

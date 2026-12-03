@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { portraits, socials } from '../data'
-import { prefersReducedMotion, scrubTween } from '../lib/motion'
+import { scrubTween } from '../lib/motion'
 
 const FIRST = 'MAHMOUD'
 const LAST = 'OSAMA'
@@ -12,7 +12,6 @@ export default function Hero({ introDone }: { introDone: boolean }) {
 
   useEffect(() => {
     if (!introDone) return
-    if (prefersReducedMotion()) return
     const ctx = gsap.context(() => {
       gsap.from('.hero-letter', {
         yPercent: 110,
