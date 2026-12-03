@@ -1,9 +1,11 @@
-import { logo, portraits, socials } from '../data'
+import { portraits, socials } from '../data'
 
 /**
- * The OLD footer's design, ported: red background, giant marquee watermark,
- * big portrait, Follow / Message buttons, real logo. The marquee text is
- * decorative (aria-hidden divs, never headings — the page keeps exactly 1 H1).
+ * The OLD footer, ported exactly: red background, giant marquee watermark,
+ * big portrait, Follow / Message buttons, TEXT wordmark + tagline (no logo
+ * image here — the original never had one), nav, divider, copyright.
+ * The marquee text is decorative (aria-hidden divs, never headings — the
+ * page keeps exactly 1 H1). LinkedIn uses the corrected ma252002 URL.
  * This is a footer only — the single Contact section lives above it.
  */
 export default function Footer() {
@@ -11,17 +13,16 @@ export default function Footer() {
   const marqueeText =
     'WEB DEVELOPER • MAHMOUD OSAMA • FULLSTACK • MERN DEVELOPER • PORTFOLIO • '.repeat(3)
 
+  // The original footer's nav: exactly these three links, pointed at this
+  // site's matching sections (Experience → Journey, Projects → Work).
   const nav = [
-    { name: 'Intro', href: '#intro' },
-    { name: 'About', href: '#about' },
-    { name: 'Work', href: '#work' },
-    { name: 'Journey', href: '#journey' },
-    { name: 'Services', href: '#services' },
+    { name: 'Experience', href: '#journey' },
+    { name: 'Projects', href: '#work' },
     { name: 'Contact', href: '#contact' },
   ]
 
   return (
-    <footer className="relative z-30 w-full overflow-hidden rounded-t-[50px] border-t border-red-400/20 bg-[#dc2626] pt-16 pb-12 text-black shadow-[0_-20px_50px_rgba(220,38,38,0.15)] md:rounded-t-[100px]">
+    <footer className="relative z-30 w-full overflow-hidden rounded-t-[50px] border-t border-red-400/20 bg-[#dc2626] pt-16 pb-12 px-8 text-black shadow-[0_-20px_50px_rgba(220,38,38,0.15)] md:rounded-t-[100px]">
       {/* Massive infinite marquee background text */}
       <div
         className="pointer-events-none absolute top-8 left-0 z-0 flex w-full flex-col gap-0 overflow-hidden opacity-[0.06] select-none md:top-12"
@@ -95,23 +96,14 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Logo and tagline — the real logo, large */}
+        {/* Logo and Tagline — the original's TEXT wordmark, no logo image */}
         <div className="flex flex-col items-center text-center">
-          <a href="#intro" aria-label="Mahmoud Osama — back to intro" className="select-none">
-            <img
-              src={logo.full}
-              alt="Mahmoud Osama logo"
-              width={375}
-              height={375}
-              loading="lazy"
-              decoding="async"
-              className="h-44 w-44 object-contain drop-shadow-[0_10px_25px_rgba(0,0,0,0.25)] sm:h-56 sm:w-56"
-              draggable={false}
-            />
+          <a href="#" className="text-4xl md:text-5xl font-black tracking-tight flex items-center gap-1.5 select-none">
+            <span className="text-black">Mahmoud</span>
+            <span className="text-white drop-shadow-md"> Osama.</span>
           </a>
-          <p className="mt-4 max-w-md px-4 text-sm leading-relaxed font-medium text-zinc-900 md:text-base">
-            Crafting responsive, secure, and beautiful Full stack applications
-            with modern layouts and fluid animations.
+          <p className="mt-4 text-zinc-900 font-medium max-w-md text-sm md:text-base leading-relaxed px-4">
+            Crafting responsive, secure, and beautiful Full stack applications with modern layouts and fluid animations.
           </p>
         </div>
 
@@ -126,15 +118,6 @@ export default function Footer() {
               {link.name}
             </a>
           ))}
-        </div>
-
-        {/* Socials row */}
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 px-2 font-mono text-[11px] tracking-[0.2em] text-zinc-800 uppercase">
-          <a href={socials.github} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">GitHub ↗</a>
-          <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">LinkedIn ↗</a>
-          <a href={socials.whatsapp} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">WhatsApp ↗</a>
-          <a href={socials.facebook} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">Facebook ↗</a>
-          <a href={`mailto:${socials.email}`} className="transition hover:text-white">{socials.email}</a>
         </div>
 
         {/* Divider line */}

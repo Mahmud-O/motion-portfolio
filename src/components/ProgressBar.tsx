@@ -15,9 +15,17 @@ export default function ProgressBar({ scene }: { scene: string }) {
     const pct = pctRef.current
     if (!bar || !pct) return
     if (prefersReducedMotion()) {
-      bar.style.transform = 'scaleX(1)'
-      pct.textContent = '100%'
-      return
+      // No animation — but the bar should still show the real scroll position,
+      // not sit stuck at 100% (the old behaviour).
+      const update = () => {
+        const max = document.body.scrollHeight - window.innerHeight
+        const p = max > 0 ? window.scrollY / max : 0
+        bar.style.transform = `scaleX(${p})`
+        pct.textContent = `${Math.round(p * 100)}%`
+      }
+      update()
+      window.addEventListener('scroll', update, { passive: true })
+      return () => window.removeEventListener('scroll', update)
     }
     const st = ScrollTrigger.create({
       trigger: document.body,

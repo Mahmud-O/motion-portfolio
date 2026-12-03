@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Intro from './components/Intro'
 import ProgressBar from './components/ProgressBar'
 import Hero from './components/Hero'
@@ -10,6 +12,8 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { logo, scenes, socials } from './data'
 import { prefersReducedMotion } from './lib/motion'
+
+gsap.registerPlugin(ScrollTrigger)
 
 /**
  * Motion-portfolio: the site plays like a motion-graphics video.
@@ -38,6 +42,18 @@ export default function App() {
       if (el) observer.observe(el)
     })
     return () => observer.disconnect()
+  }, [])
+
+  // Recalculate ScrollTrigger positions once remote images and webfonts have
+  // landed — trigger positions measured before they load can be stale on a
+  // real network. (ScrollTrigger also refreshes on window load by itself;
+  // this covers the fonts case too.)
+  useEffect(() => {
+    if (prefersReducedMotion()) return
+    const refresh = () => ScrollTrigger.refresh()
+    window.addEventListener('load', refresh)
+    document.fonts?.ready.then(refresh).catch(() => {})
+    return () => window.removeEventListener('load', refresh)
   }, [])
 
   return (
