@@ -8,7 +8,7 @@ import Experience from './components/Experience'
 import Services from './components/Services'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import { scenes, socials } from './data'
+import { logo, scenes, socials } from './data'
 import { prefersReducedMotion } from './lib/motion'
 
 /**
@@ -50,12 +50,17 @@ export default function App() {
         <div className="mx-auto flex max-w-6xl items-center justify-between">
           <a
             href="#intro"
-            className="flex items-center gap-2 font-mono text-sm font-bold tracking-widest text-white"
+            className="group flex items-center gap-2.5 font-mono text-sm font-bold tracking-widest text-white transition-transform duration-300 hover:scale-[1.03]"
             aria-label="Mahmoud Osama — back to intro"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#dc2626] text-base font-bold">
-              M
-            </span>
+            <img
+              src={logo.navbar}
+              alt="Mahmoud Osama logo"
+              width={256}
+              height={256}
+              className="h-9 w-9 overflow-hidden object-contain drop-shadow-[0_2px_8px_rgba(220,38,38,0.35)]"
+              draggable={false}
+            />
             <span className="hidden sm:inline">MAHMOUD.OSAMA</span>
           </a>
           <nav aria-label="Main" className="hidden items-center gap-6 font-mono text-xs tracking-widest text-zinc-400 uppercase md:flex">

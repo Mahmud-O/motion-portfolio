@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { projects } from '../data'
-import { revealOnScroll } from '../lib/motion'
+import { revealStagger } from '../lib/motion'
 import SectionHeading from './SectionHeading'
 
 /** Scene 03 — cinematic project cards, each one a frame of the showreel. */
 export default function Projects() {
   const rootRef = useRef<HTMLElement>(null)
 
-  useEffect(() => revealOnScroll(rootRef.current!, '.reveal'), [])
+  useEffect(() => revealStagger(rootRef.current!, '.project-card'), [])
 
   return (
     <section id="work" ref={rootRef} className="relative px-5 py-20 sm:px-8 sm:py-28">
@@ -21,7 +21,7 @@ export default function Projects() {
           {projects.map((project, i) => (
             <article
               key={project.title}
-              className="reveal group overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d0d] transition-colors hover:border-[#dc2626]/60"
+              className="project-card group overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d0d] shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#dc2626]/60 hover:shadow-[0_25px_60px_rgba(220,38,38,0.2)]"
             >
               <div className="relative overflow-hidden">
                 <img
@@ -56,7 +56,7 @@ export default function Projects() {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-black transition hover:bg-[#dc2626] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ef4444]"
+                  className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-black transition-all duration-300 hover:scale-[1.04] hover:bg-[#dc2626] hover:text-white hover:shadow-[0_10px_30px_rgba(220,38,38,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ef4444]"
                 >
                   Watch it live <span aria-hidden="true">↗</span>
                 </a>

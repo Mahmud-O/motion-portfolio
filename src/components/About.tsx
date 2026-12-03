@@ -1,13 +1,20 @@
 import { useEffect, useRef } from 'react'
 import { skills } from '../data'
-import { revealOnScroll } from '../lib/motion'
+import { revealOnScroll, revealStagger } from '../lib/motion'
 import SectionHeading from './SectionHeading'
 
 /** Scene 02 — a short, punchy about, plus the skills marquee. */
 export default function About() {
   const rootRef = useRef<HTMLElement>(null)
 
-  useEffect(() => revealOnScroll(rootRef.current!, '.reveal'), [])
+  useEffect(() => {
+    const cleanReveal = revealOnScroll(rootRef.current!, '.reveal')
+    const cleanStagger = revealStagger(rootRef.current!, '.skill-chip')
+    return () => {
+      cleanReveal()
+      cleanStagger()
+    }
+  }, [])
 
   return (
     <section id="about" ref={rootRef} className="relative px-5 py-20 sm:px-8 sm:py-28">
@@ -41,7 +48,7 @@ export default function About() {
               {skills.map((skill) => (
                 <li
                   key={skill}
-                  className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm text-zinc-200"
+                  className="skill-chip rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm text-zinc-200 transition-colors duration-300 hover:border-[#dc2626]/60 hover:bg-[#dc2626]/10 hover:text-white"
                 >
                   {skill}
                 </li>

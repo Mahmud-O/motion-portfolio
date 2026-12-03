@@ -84,7 +84,7 @@ export default function Hero({ introDone }: { introDone: boolean }) {
           <div className="hero-fade mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#work"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#dc2626] px-6 text-sm font-semibold text-white transition hover:bg-[#ef4444] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ef4444]"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#dc2626] px-6 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.04] hover:bg-[#ef4444] hover:shadow-[0_10px_30px_rgba(220,38,38,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ef4444]"
             >
               <span aria-hidden="true">▶</span> Watch my work
             </a>
@@ -92,7 +92,7 @@ export default function Hero({ introDone }: { introDone: boolean }) {
               href={socials.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center rounded-full border border-white/25 px-6 text-sm font-semibold text-white transition hover:border-white hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex min-h-12 items-center rounded-full border border-white/25 px-6 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.04] hover:border-white hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Hire me on WhatsApp
             </a>

@@ -52,6 +52,32 @@ body {
   will-change: transform;
 }
 
+/* Footer marquee — slow infinite slide, pauses for reduced motion */
+@keyframes slide-left {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes slide-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+.marquee-slide-left {
+  animation: slide-left 45s linear infinite;
+  will-change: transform;
+}
+.marquee-slide-right {
+  animation: slide-right 45s linear infinite;
+  will-change: transform;
+}
+
 /* Blinking REC dot */
 @keyframes blink {
   0%,
@@ -72,6 +98,8 @@ body {
     scroll-behavior: auto;
   }
   .marquee-track,
+  .marquee-slide-left,
+  .marquee-slide-right,
   .rec-dot {
     animation: none;
   }

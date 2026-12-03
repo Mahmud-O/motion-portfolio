@@ -36,6 +36,32 @@ export function revealOnScroll(
   return () => ctx.revert()
 }
 
+/** Staggered batch entrance: elements in the group rise in one after another. */
+export function revealStagger(
+  scope: HTMLElement,
+  selector: string,
+  vars: gsap.TweenVars = {},
+): () => void {
+  if (prefersReducedMotion()) return () => {}
+  const ctx = gsap.context(() => {
+    ScrollTrigger.batch(selector, {
+      start: 'top 90%',
+      once: true,
+      onEnter: (els) => {
+        gsap.from(els, {
+          y: 44,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+          stagger: 0.09,
+          ...vars,
+        })
+      },
+    })
+  }, scope)
+  return () => ctx.revert()
+}
+
 /** Scrub a tween to the page scroll, used for parallax and the timeline line. */
 export function scrubTween(
   target: gsap.TweenTarget,

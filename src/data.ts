@@ -173,55 +173,78 @@ export const skills = [
   'GitHub Actions',
 ]
 
+export const logo = {
+  // Navbar: small PNG (14 KB) — the full SVG is 1.28 MB, too heavy for the header.
+  navbar: `${RAW}/logo-256.png`,
+  // Footer: the official full logo, large and lazy-loaded below the fold.
+  full: `${RAW}/Mahmoud%20Osama%20Logo.svg`,
+}
+
 export interface Service {
   title: string
   description: string
   image: string
-  tags: string[]
+  accent: string
+  features: string[]
+  icon: 'code' | 'palette' | 'server' | 'database' | 'mobile' | 'gauge'
 }
 
+// Service content copied from the original portfolio's constants — real
+// titles, descriptions, features and accent colours, unchanged.
 export const services: Service[] = [
   {
-    title: 'Full-Stack Web Apps',
+    title: 'Full-Stack Web Development',
     description:
-      'Complete products from database to deployment — dashboards, SaaS platforms and stores built with the MERN stack and Next.js.',
+      'End-to-end web application development using the MERN stack, from database design to pixel-perfect UIs.',
     image: `${RAW}/services/fullstack.png`,
-    tags: ['Next.js', 'MERN', 'SaaS'],
+    accent: '#c8353a',
+    features: ['React.js & Next.js', 'Node.js & Express.js', 'MongoDB & Mongoose', 'RESTful API Design'],
+    icon: 'code',
   },
   {
-    title: 'Front-End Development',
+    title: 'Front-End Engineering',
     description:
-      'Fast, responsive interfaces in React and TypeScript — smooth motion, accessible markup and pixel-clean layouts on every screen.',
+      'Building responsive, high-performance user interfaces with modern frameworks and design systems.',
     image: `${RAW}/services/frontend.png`,
-    tags: ['React 19', 'TypeScript', 'Tailwind'],
+    accent: '#9e2a2f',
+    features: ['TypeScript & React.js', 'Tailwind CSS & Shadcn UI', 'Responsive Design', 'Performance Optimization'],
+    icon: 'palette',
   },
   {
-    title: 'Back-End & APIs',
+    title: 'Back-End & API Development',
     description:
-      'Node.js and Express APIs, authentication, real-time features with Socket.io and GraphQL — the engine behind the interface.',
+      'Designing robust, scalable server architectures with secure authentication and efficient data handling.',
     image: `${RAW}/services/backend.png`,
-    tags: ['Node.js', 'Express', 'GraphQL'],
+    accent: '#a78bfa',
+    features: ['RESTful APIs', 'JWT Authentication', 'Database Architecture', 'Middleware & Validation'],
+    icon: 'server',
   },
   {
-    title: 'Databases & Data',
+    title: 'Database Design & Management',
     description:
-      'Data models that scale — MongoDB and PostgreSQL, plus Supabase and Firebase when the project needs to move fast.',
+      'Structuring efficient database schemas for scalability, speed, and data integrity.',
     image: `${RAW}/services/database.png`,
-    tags: ['MongoDB', 'PostgreSQL', 'Supabase'],
+    accent: '#4ade80',
+    features: ['MongoDB & Mongoose', 'PostgreSQL & Prisma', 'Redis Caching', 'Schema Optimization'],
+    icon: 'database',
   },
   {
-    title: 'UI / UX Design',
+    title: 'UI/UX & Responsive Design',
     description:
-      'Interfaces designed around the visitor: clear hierarchy, honest copy and flows that turn visits into messages and sales.',
+      'Crafting accessible, mobile-first interfaces with smooth interactions and modern aesthetics.',
     image: `${RAW}/services/uiux.png`,
-    tags: ['shadcn/ui', 'Figma', 'Responsive'],
+    accent: '#f472b6',
+    features: ['Mobile-First Approach', 'CSS Grid & Flexbox', 'Accessibility (a11y)', 'Dark Mode & Theming'],
+    icon: 'mobile',
   },
   {
-    title: 'Performance & SEO',
+    title: 'Performance & SEO Optimization',
     description:
-      'Sites that load fast and rank — Core Web Vitals, Lighthouse and on-page SEO baked in from the first commit, not bolted on later.',
+      'Optimizing applications for speed, search visibility, and production-grade reliability.',
     image: `${RAW}/services/performance.png`,
-    tags: ['Lighthouse', 'SEO', 'Core Web Vitals'],
+    accent: '#fbbf24',
+    features: ['Core Web Vitals', 'Code Splitting', 'SEO Best Practices', 'Load Time Reduction'],
+    icon: 'gauge',
   },
 ]
 
