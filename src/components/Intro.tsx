@@ -73,7 +73,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
           <span className="rec-dot mr-2 inline-block h-2 w-2 rounded-full bg-[#dc2626]" />
           Scene 01 · Intro
         </p>
-        <p className="overflow-hidden text-[13vw] leading-none font-bold tracking-tight text-white sm:text-7xl md:text-8xl">
+        <p className="overflow-hidden text-[clamp(1.7rem,8vw,6rem)] leading-none font-bold tracking-tight whitespace-nowrap text-white sm:text-7xl md:text-8xl">
           {NAME.split('').map((ch, i) => (
             <span
               key={i}
@@ -83,7 +83,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
             </span>
           ))}
         </p>
-        <p className="intro-tag mt-5 font-mono text-xs tracking-[0.25em] text-zinc-400 uppercase sm:text-sm">
+        <p className="intro-tag mt-5 font-mono text-[11px] tracking-[0.2em] text-zinc-400 uppercase sm:text-sm sm:tracking-[0.25em]">
           Full-Stack Developer · MERN
         </p>
         <div className="intro-bar mt-10 h-[3px] w-56 overflow-hidden rounded bg-white/10 sm:w-72">
