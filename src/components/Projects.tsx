@@ -39,7 +39,7 @@ export default function Projects() {
               </div>
               <div className="p-5 sm:p-6">
                 <h3 className="text-xl font-bold text-white">{project.title}</h3>
-                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-400">
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">
                   {project.description}
                 </p>
                 <ul className="mt-4 flex flex-wrap gap-1.5">

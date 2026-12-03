@@ -395,7 +395,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
         {/* Bottom title overlay */}
         <div className="absolute right-4 bottom-4 left-4 z-30 translate-y-1 rounded-xl border border-white/10 bg-black/60 p-4 backdrop-blur-md transition-all duration-300 group-hover:translate-y-0">
           <h3 className="mb-1 text-sm font-bold text-white md:text-base">{service.title}</h3>
-          <p className="mb-2 line-clamp-2 text-[10px] leading-relaxed text-slate-300 md:text-xs">
+          <p className="mb-2 text-[10px] leading-relaxed text-slate-300 md:text-xs">
             {service.description}
           </p>
           <div className="mt-2 flex flex-wrap gap-1">
