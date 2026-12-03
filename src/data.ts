@@ -6,6 +6,13 @@
 const RAW =
   'https://raw.githubusercontent.com/Mahmud-O/my-portfolio/master/public/img'
 
+// jsDelivr serves files with their correct MIME type. raw.githubusercontent.com
+// serves .svg as text/plain, so browsers refuse to render the logo SVG from
+// there (broken-image icon, verified in a real browser). The SVG was verified
+// rendering correctly from this jsDelivr URL.
+const CDN =
+  'https://cdn.jsdelivr.net/gh/Mahmud-O/my-portfolio@master/public/img'
+
 export const socials = {
   github: 'https://github.com/Mahmud-O',
   linkedin: 'https://www.linkedin.com/in/ma252002/',
@@ -174,10 +181,12 @@ export const skills = [
 ]
 
 export const logo = {
-  // Navbar: small PNG (14 KB) — the full SVG is 1.28 MB, too heavy for the header.
-  navbar: `${RAW}/logo-256.png`,
+  // Both use the real logo SVG via jsDelivr (see CDN note above). The old
+  // navbar PNG (logo-256.png) is NOT the logo — just a black glow square —
+  // so it must not be used anywhere.
+  navbar: `${CDN}/Mahmoud%20Osama%20Logo.svg`,
   // Footer: the official full logo, large and lazy-loaded below the fold.
-  full: `${RAW}/Mahmoud%20Osama%20Logo.svg`,
+  full: `${CDN}/Mahmoud%20Osama%20Logo.svg`,
 }
 
 export interface Service {
