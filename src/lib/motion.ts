@@ -1,0 +1,53 @@
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
+
+export function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+}
+
+/** Fade/slide a set of elements in as they enter the viewport. No-op under reduced motion. */
+export function revealOnScroll(
+  scope: HTMLElement,
+  selector: string,
+  vars: gsap.TweenVars = {},
+): () => void {
+  if (prefersReducedMotion()) return () => {}
+  const ctx = gsap.context(() => {
+    gsap.utils.toArray<HTMLElement>(selector).forEach((el) => {
+      gsap.from(el, {
+        y: 44,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          once: true,
+        },
+        ...vars,
+      })
+    })
+  }, scope)
+  return () => ctx.revert()
+}
+
+/** Scrub a tween to the page scroll, used for parallax and the timeline line. */
+export function scrubTween(
+  target: gsap.TweenTarget,
+  vars: gsap.TweenVars,
+  trigger: string | HTMLElement,
+  start = 'top bottom',
+  end = 'bottom top',
+): gsap.core.Tween | null {
+  if (prefersReducedMotion()) return null
+  return gsap.to(target, {
+    ...vars,
+    ease: 'none',
+    scrollTrigger: { trigger, start, end, scrub: true },
+  })
+}

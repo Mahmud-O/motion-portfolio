@@ -1,0 +1,56 @@
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { prefersReducedMotion } from '../lib/motion'
+
+gsap.registerPlugin(ScrollTrigger)
+
+/** Video-player chrome: thin scroll-progress bar + current scene + percent. */
+export default function ProgressBar({ scene }: { scene: string }) {
+  const barRef = useRef<HTMLDivElement>(null)
+  const pctRef = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    const bar = barRef.current
+    const pct = pctRef.current
+    if (!bar || !pct) return
+    if (prefersReducedMotion()) {
+      bar.style.transform = 'scaleX(1)'
+      pct.textContent = '100%'
+      return
+    }
+    const st = ScrollTrigger.create({
+      trigger: document.body,
+      start: 0,
+      end: 'max',
+      onUpdate: (self) => {
+        bar.style.transform = `scaleX(${self.progress})`
+        pct.textContent = `${Math.round(self.progress * 100)}%`
+      },
+    })
+    return () => st.kill()
+  }, [])
+
+  return (
+    <div className="fixed inset-x-0 top-0 z-[90]">
+      <div className="h-[3px] w-full bg-white/10">
+        <div
+          ref={barRef}
+          className="h-full w-full origin-left bg-[#dc2626]"
+          style={{ transform: 'scaleX(0)' }}
+        />
+      </div>
+      <div className="flex items-center justify-between bg-[#050505]/85 px-4 py-1.5 font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase backdrop-blur-sm sm:px-6">
+        <span className="flex items-center gap-2">
+          <span className="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-[#dc2626]" />
+          <span className="hidden sm:inline">Mahmoud Osama — Showreel</span>
+          <span className="sm:hidden">M. Osama</span>
+        </span>
+        <span className="flex items-center gap-3">
+          <span className="text-white">{scene}</span>
+          <span ref={pctRef}>0%</span>
+        </span>
+      </div>
+    </div>
+  )
+}
